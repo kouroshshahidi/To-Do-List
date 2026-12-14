@@ -1,0 +1,6 @@
+{
+  "name": "Mizan — Dual-Calendar Productivity & Task Workspace",
+  "description": "A bilingual Persian/English personal productivity and to-do workspace featuring simultaneous Jalali (Shamsi) and Gregorian calendars, Kanban, Eisenhower Matrix, Pomodoro Focus Mode, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

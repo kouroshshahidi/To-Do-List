@@ -1,0 +1,23 @@
+{
+  "name": "Doran — Dual-Calendar Productivity",
+  "short_name": "Doran",
+  "description": "A bilingual Persian/English personal productivity and to-do workspace featuring simultaneous Jalali (Shamsi) and Gregorian calendars, Kanban, Eisenhower Matrix, Pomodoro Focus Mode, and analytics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0E10",
+  "theme_color": "#10B981",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

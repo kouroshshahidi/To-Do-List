@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans-en: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display-en: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    --font-sans-fa: 'Vazirmatn', 'Inter', sans-serif;
+
+    /* Warm Off-White Light Theme (Zero cold slate/blue tint) */
+    --bg-canvas: #FAFAFA;
+    --bg-sidebar: #F4F4F5;
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #F4F4F5;
+    --bg-surface-subtle: rgba(0, 0, 0, 0.035);
+    --bg-pill: rgba(0, 0, 0, 0.045);
+    --bg-input: #FFFFFF;
+    --border-hairline: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.14);
+    --text-primary: #111827;
+    --text-secondary: #52525B;
+    --text-muted: #71717A;
+    --scrollbar-thumb: rgba(0, 0, 0, 0.18);
+    --scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
+
+    /* Default Accent: Muted Emerald / Forest Green */
+    --accent: #10B981;
+    --accent-hover: #059669;
+    --accent-soft: rgba(16, 185, 129, 0.12);
+    --accent-border: rgba(16, 185, 129, 0.35);
+    --accent-text: #047857;
+    --accent-fg: #FFFFFF;
+  }
+
+  .dark {
+    /* Neutral Carbon / Obsidian Dark Theme (Zero blue tint) */
+    --bg-canvas: #0D0E10;
+    --bg-sidebar: #131416;
+    --bg-surface: #181A1D;
+    --bg-surface-hover: #1F2226;
+    --bg-surface-subtle: rgba(255, 255, 255, 0.035);
+    --bg-pill: rgba(255, 255, 255, 0.045);
+    --bg-input: #131416;
+    --border-hairline: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.13);
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --text-muted: #6B7280;
+    --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+
+    --accent-text: #34D399;
+  }
+
+  /* Optional Accent: Warm Amber */
+  [data-accent="amber"] {
+    --accent: #D97706;
+    --accent-hover: #B45309;
+    --accent-soft: rgba(217, 119, 6, 0.13);
+    --accent-border: rgba(217, 119, 6, 0.38);
+    --accent-text: #B45309;
+    --accent-fg: #FFFFFF;
+  }
+  .dark[data-accent="amber"] {
+    --accent: #D97706;
+    --accent-hover: #B45309;
+    --accent-soft: rgba(245, 158, 11, 0.13);
+    --accent-border: rgba(245, 158, 11, 0.38);
+    --accent-text: #FBBF24;
+    --accent-fg: #FFFFFF;
+  }
+
+  /* Optional Accent: Neutral Monochrome */
+  [data-accent="mono"] {
+    --accent: #18181B;
+    --accent-hover: #27272A;
+    --accent-soft: rgba(24, 24, 27, 0.08);
+    --accent-border: rgba(24, 24, 27, 0.28);
+    --accent-text: #18181B;
+    --accent-fg: #FFFFFF;
+  }
+  .dark[data-accent="mono"] {
+    --accent: #E5E7EB;
+    --accent-hover: #F9FAFB;
+    --accent-soft: rgba(255, 255, 255, 0.09);
+    --accent-border: rgba(255, 255, 255, 0.26);
+    --accent-text: #F3F4F6;
+    --accent-fg: #0D0E10;
+  }
+
+  html {
+    font-family: var(--font-sans-en);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html[lang="fa"] {
+    font-family: var(--font-sans-fa);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display-en);
+  }
+
+  html[lang="fa"] h1,
+  html[lang="fa"] h2,
+  html[lang="fa"] h3,
+  html[lang="fa"] .font-display {
+    font-family: var(--font-sans-fa);
+  }
+
+  /* Clean UI sans-serif numerals with strict tabular alignment (zero mismatched monospace fallback) */
+  .font-mono-num {
+    font-family: var(--font-sans-en);
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[lang="fa"] .font-mono-num {
+    font-family: var(--font-sans-en), var(--font-sans-fa);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  /* Subtle neutral scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
